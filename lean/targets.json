@@ -9,5 +9,33 @@
   "harness_revision": "3c7feca4c5b3db77c2eb837228d8c3240ce17095",
   "repository": "lean4human/L4H-20261209-120552-28C9-RozmanRoseWindowFamilyIIISelfReverse",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $R_n(a,r)$ be the undirected graph with rim vertices $u_i$ and hub vertices $v_i$, each indexed by $i\\in\\mathbb Z/n\\mathbb Z$. Its edges are $u_i u_{i+1}$, $v_i v_{i+r}$, $u_i v_i$, and $v_i u_{i+a}$ for every $i$.\n\nConsider the family $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$ from Rozman’s §5.3. Does at least one graph in this family with the parameters below admit a self-reverse distance magic labeling?\n\nFor a graph in this family, a distance magic labeling is a bijection $\\ell$ from its $24m$ vertices to $\\{1-24m,3-24m,\\ldots,24m-1\\}$ such that $\\sum_{y\\sim x}\\ell(y)=0$ for every vertex $x$. It is self-reverse if the permutation $\\tau(x)=\\ell^{-1}(-\\ell(x))$ is a graph automorphism.",
+          "title": "Self-reverse distance magic labelings of Rose window graphs in Rozman’s family (iii)",
+          "value": "This asks whether label negation can act as a graph symmetry in the edge-transitive Rose window family left open by the paper’s distance magic classification."
+        },
+        "zh": {
+          "statement": "令 $R_n(a,r)$ 为无向图，其外圈顶点为 $u_i$，内圈顶点为 $v_i$，两层的下标均取 $i\\in\\mathbb Z/n\\mathbb Z$。每个 $i$ 给出四类边 $u_i u_{i+1}$、$v_i v_{i+r}$、$u_i v_i$ 和 $v_i u_{i+a}$。\n\n考虑 Rozman 第 5.3 节中的图族 $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$。满足下列参数条件的图中，是否至少有一张图有自反距离魔术标号？\n\n距离魔术标号是从图的 $24m$ 个顶点到 $\\{1-24m,3-24m,\\ldots,24m-1\\}$ 的双射 $\\ell$，使每个顶点 $x$ 都满足 $\\sum_{y\\sim x}\\ell(y)=0$。若置换 $\\tau(x)=\\ell^{-1}(-\\ell(x))$ 是图的自同构，则称此标号为自反标号。",
+          "title": "Rozman 第 (iii) 族玫瑰窗图的自反距离魔术标号",
+          "value": "此题考察在论文的距离魔术分类中仍待研究的这一族边传递玫瑰窗图里，标号取反能否由图的对称性实现。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Ksenija Rozman"
+        ],
+        "locator": "arXiv:2612.00348v1, §5.3, printed p. 16, paragraph after Proposition 5.6, self-reverse part of “It remains open which of the other graphs satisfying the condition admit a (self-reverse) distance magic labeling.”",
+        "path": "README.md",
+        "prior_credit": "Ksenija Rozman proved the necessary congruence in Proposition 5.6 and reported the exhaustive search for R₂₄(8,5) in §5.3. TrureTuring contributors formalized nonexistence of self-reverse labelings throughout family (iii).",
+        "revision": "7b15de84bc856533fd2ece0a0c4ecece68dba38b",
+        "sha256": "6e9d0db512582af8787a815aa7488981f43e684e6bf3d72146e4eac1759569d7"
+      },
+      "state": "preparing",
+      "target_digest": "da021d6043202e58cc4a9c990c97debcd49ac9a44a6cd2db1cb99ca75359c475"
+    }
+  }
 }
