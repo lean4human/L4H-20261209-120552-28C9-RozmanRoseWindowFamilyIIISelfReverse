@@ -30,9 +30,9 @@
         ],
         "locator": "arXiv:2612.00348v1, §5.3, printed p. 16, paragraph after Proposition 5.6, self-reverse part of “It remains open which of the other graphs satisfying the condition admit a (self-reverse) distance magic labeling.”",
         "path": "README.md",
-        "prior_credit": "Ksenija Rozman proved the necessary congruence in Proposition 5.6 and reported the exhaustive search for R₂₄(8,5) in §5.3. TrureTuring contributors formalized nonexistence of self-reverse labelings throughout family (iii).",
-        "revision": "7b15de84bc856533fd2ece0a0c4ecece68dba38b",
-        "sha256": "6e9d0db512582af8787a815aa7488981f43e684e6bf3d72146e4eac1759569d7"
+        "prior_credit": "Ksenija Rozman proved the necessary congruence in Proposition 5.6 and reported in Subsection 5.3 that an exhaustive search ruled out distance magic labelings for the smallest admissible graph. Trureturing contributors formalized nonexistence of self-reverse distance magic labelings throughout the third family.",
+        "revision": "dab5e9d0e41b136714bbdb728dea97d9c942f7dc",
+        "sha256": "bc2c46556fd8c22e1c89249a05c6dd284d513d6037d33707b44d4c14c219cf48"
       },
       "state": "preparing",
       "target_digest": "da021d6043202e58cc4a9c990c97debcd49ac9a44a6cd2db1cb99ca75359c475"
