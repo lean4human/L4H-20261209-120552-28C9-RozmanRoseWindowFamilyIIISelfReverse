@@ -64,10 +64,10 @@ def rozmanHasSelfReverseLabeling (m : ℕ) (ε : ℤ) (hm : 0 < m) : Prop :=
           (l.symm (rozmanRoseLabelNeg _ (l x))) (l.symm (rozmanRoseLabelNeg _ (l y))) ↔
         (rozmanFamilyThreeGraph m ε).Adj x y
 
-/-- Positive existence proposition for the self-reverse question in §5.3. -/
+/-- Empty classification for Rozman's self-reverse question. -/
 def wishpool_target_prop : Prop :=
-  ∃ (m : ℕ) (ε : ℤ) (hm : 0 < m),
-    (ε = 1 ∨ ε = -1) ∧
-      (m : ℤ) ≡ 2 * ε [ZMOD 8] ∧
-      (m ≠ 2 ∨ ε ≠ 1) ∧
-      rozmanHasSelfReverseLabeling m ε hm
+  ∀ (m : ℕ) (ε : ℤ) (hm : 0 < m),
+    (ε = 1 ∨ ε = -1) →
+      (m : ℤ) ≡ 2 * ε [ZMOD 8] →
+      (m ≠ 2 ∨ ε ≠ 1) →
+      (rozmanHasSelfReverseLabeling m ε hm ↔ False)
