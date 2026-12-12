@@ -24,6 +24,30 @@
           "value": "此题确定第三族边传递玫瑰窗图的剩余候选图中，哪些具有标号取反可由图自同构实现的距离魔术标号。"
         }
       },
+      "review": {
+        "boundary_cases": "The zero-size case is outside the source family. The smallest congruence-admissible graph was excluded by Rozman’s exhaustive search and is excluded expressly in the quantifier.",
+        "correspondence": {
+          "conclusion": "For every remaining parameter pair, existence of a self-reverse distance magic labeling is equivalent to false, yielding the empty classification.",
+          "correspondence": "The English and Chinese frozen statements express the same graph, label set, local condition, automorphism and parameter domain. The Lean conclusion quantifies over the entire candidate domain.",
+          "definitions": "The graph has two cyclic vertex layers and four unordered edge types. The label bijection has the paper’s symmetric odd range, zero sums over open neighborhoods, and a sign permutation that preserves adjacency in both directions.",
+          "hypotheses": "Use every positive natural size and both integer signs. Impose the congruence modulo eight and exclude the single ordered pair corresponding to the smallest graph already examined in the paper.",
+          "reviewer": "site-review-EGLJBJke7Yr2jJFkW25JrU_P8_XpO-CmVoW5qQ81bv0",
+          "scope": "The registration addresses the self-reverse part of Rozman’s third-family question. Her ordinary-labeling question and the broader vertex-transitive classifications have independent source coordinates.",
+          "source_statement": "Printed page sixteen of Rozman’s first arXiv version asks which other congruence-admissible graphs admit a distance magic labeling, with self-reverse explicitly included as a separate case."
+        },
+        "dependencies": "The target defines the graph and labeling using Mathlib. The proof of the empty classification can cite the fixed Trureturing theorem that excludes self-reverse labelings for all positive sizes and both signs.",
+        "domains": "Vertices are indexed cyclically in two layers and labels are integers. The size is a positive natural number and the family sign is an integer restricted to its two allowed values.",
+        "evidence": {
+          "audit_sha256": "5f4ee8c7b4ec2797c642c061fc5f52089904fa72c9f0fca9b359166d551369b7",
+          "owner_pull_request": 1,
+          "proposal_sha256": "c91f7401f358c226c8fe5f2e3de023ecd13c5d5e1ffc9a241f7d3ff8719aabac"
+        },
+        "nonvacuity": "Size ten with the positive sign and size six with the negative sign both satisfy the assumptions. Nonexistence of the specified labeling is a substantive condition on those graphs.",
+        "preparer": "site-publication-572c6d9d1a2390011ab334adf7b538a5185f97f9",
+        "reviewer": "site-review-EGLJBJke7Yr2jJFkW25JrU_P8_XpO-CmVoW5qQ81bv0",
+        "source_sha256": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6",
+        "target_digest": "599d3bb8adc852b14a7619dfcf1555766bff24b91417f77f22769192ceff063b"
+      },
       "source": {
         "authors": [
           "Ksenija Rozman"
@@ -34,7 +58,7 @@
         "revision": "572c6d9d1a2390011ab334adf7b538a5185f97f9",
         "sha256": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "599d3bb8adc852b14a7619dfcf1555766bff24b91417f77f22769192ceff063b"
     }
   }

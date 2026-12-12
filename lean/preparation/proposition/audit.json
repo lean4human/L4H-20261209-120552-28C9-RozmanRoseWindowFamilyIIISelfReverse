@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The graph is simple and ignores loops or repetitions by definition. Under the stated family parameters the four neighbors are distinct and off the diagonal.",
+      "clause": "rose-window-graph",
+      "conclusion": "The ports give exactly the four unordered edge types in the source. A hub takes the shifted spoke forward and a rim takes it backward.",
+      "definitions": "The ports give the rim steps plus and minus one, the hub steps plus and minus the hub offset, and the unshifted and shifted spokes.",
+      "dependencies": "Cyclic coordinates are implemented by ZMod. Symmetry follows by exchanging the first two ports and taking each spoke in the opposite direction.",
+      "hypotheses": "For either allowed sign and a positive size parameter, the cycle length is at least twelve. Both offsets are positive and less than half that length.",
+      "nonvacuity": "Each layer has twelve times the size parameter many vertices, so the graph has twice that many vertices and every vertex has four neighbors.",
+      "quantifiers": "For every cyclic index the graph has one rim vertex and one hub vertex. The two layers are distinguished by the Boolean coordinate.",
+      "scope_and_credit": "Rozman adopts Wilson’s Rose window notation. This registration specializes those simple graphs to the third family on printed page twelve.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At size one the sign choices give positive offsets less than six and length twelve. Larger sizes preserve both strict inequalities.",
+      "clause": "family-and-parameter-domain",
+      "conclusion": "The code multiplies the size by three and adds twice the sign for the spoke parameter. It subtracts the sign for the hub step.",
+      "definitions": "The graph has twelve times the positive size parameter per layer. The spoke offset and hub step use the two expressions specified for the third family.",
+      "dependencies": "The casts put the paper’s integer parameters into the cyclic coordinate ring without changing any of the resulting edge incidences.",
+      "hypotheses": "Positivity and the two-sign disjunction in the main proposition restrict the family graph to the same parameter domain as the paper.",
+      "nonvacuity": "The family is defined for both signs at every positive size. After the congruence and the exclusion, sizes ten and six still supply candidates.",
+      "quantifiers": "The natural size parameter is positive and the integer sign is allowed to range over both one and minus one.",
+      "scope_and_credit": "The displayed family is the third family of the list on printed page twelve, also used verbatim in Proposition Five point Six.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The residues are two for the positive sign and six for the negative sign, so integer minus two represents six modulo eight.",
+      "clause": "necessary-congruence",
+      "conclusion": "Only the congruence-admissible parameters reach the classification. Rozman’s proposition supplies the necessary condition for ordinary distance magic.",
+      "definitions": "Integer modular equivalence in Lean is the paper’s congruence modulo eight. The natural size is cast to an integer before comparison.",
+      "dependencies": "The equivalence of the gcd condition and the congruence comes from Rozman’s computation on printed page sixteen. The Lean target directly assumes the congruence.",
+      "hypotheses": "The source retains precisely those sizes congruent to twice the sign modulo eight among the positive sizes in the third family.",
+      "nonvacuity": "Size ten with sign one and size six with sign minus one meet the predicate and survive the separate exclusion.",
+      "quantifiers": "For each positive natural size and each permitted integer sign, the signed residue condition is placed before the conclusion.",
+      "scope_and_credit": "The necessity is Rozman’s result. Its use identifies the candidates of her open classification question on the same page.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pair of size two and sign one passes the congruence but is removed. The pair of size six and sign minus one is retained.",
+      "clause": "excluded-smallest-case",
+      "conclusion": "The universal classification applies to the remaining candidates mentioned by the original question following the reported search.",
+      "definitions": "When the size is two and the sign one, the cycle length is twenty-four, the spoke offset is eight and the hub step is five.",
+      "dependencies": "The exclusion uses Rozman’s reported exhaustive search for ordinary distance magic at the smallest admissible graph as source context.",
+      "hypotheses": "The disjunction requiring a different size or a different sign removes exactly the specified ordered pair.",
+      "nonvacuity": "Both signs still have infinitely many positive sizes in their respective residue classes after the single exclusion.",
+      "quantifiers": "The exclusion is tested separately for each admissible pair of size and sign after the modular condition.",
+      "scope_and_credit": "Rozman reported the smallest case separately. The Lean classification targets precisely the self-reverse part of the question about the other graphs.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Both endpoints are included and zero is absent. Negation maps the set to itself by exchanging the endpoints.",
+      "clause": "label-bijection",
+      "conclusion": "The endpoints specialize to one minus the graph order and the graph order minus one. This is the list shown in both manuscripts.",
+      "definitions": "The Lean subtype selects all odd integers in the closed interval whose endpoints are one minus twice the cycle length and twice the cycle length minus one.",
+      "dependencies": "Lean uses an equivalence for the bijection and enforces membership in the odd interval by the subtype predicate.",
+      "hypotheses": "The cycle length is twelve times a positive size. The graph order is even, so the paper’s every-other-integer list is exactly the odd interval.",
+      "nonvacuity": "There are exactly twenty-four times the size parameter many labels, one for each vertex, so the cardinalities allow a bijection.",
+      "quantifiers": "A witness is a bijection defined on every vertex in the two layers and onto the full finite label set.",
+      "scope_and_credit": "This is the distance magic definition in Rozman’s preliminaries applied to a family graph of twice the cycle length.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The graph is loopless, so the central vertex is excluded. A neighbor appears once in the finset.",
+      "clause": "zero-open-neighborhood-sum",
+      "conclusion": "The sum of the labels of all adjacent vertices is zero at each vertex, the local condition used in the paper.",
+      "definitions": "The neighbor finset of each vertex contains exactly its adjacent vertices. The summed value is the underlying integer of each neighbor’s label.",
+      "dependencies": "Positivity supplies a nonzero cyclic modulus and hence finite vertices. Decidable adjacency supports the neighbor finset.",
+      "hypotheses": "The sum is one conjunct of being a self-reverse distance magic labeling, alongside the requirement on the sign permutation.",
+      "nonvacuity": "The permitted offsets give four neighbors per vertex. The universal condition imposes this zero sum at each of the two layers.",
+      "quantifiers": "Once a labeling is given, the sum condition is imposed universally on the vertices of the graph.",
+      "scope_and_credit": "The local condition comes from the preliminaries. Rozman’s congruence for this family uses the ordinary labeling condition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The label set excludes zero, so the involution has no fixed vertex in the even-order family, as observed in the paper.",
+      "clause": "self-reversal",
+      "conclusion": "Adjacency holds for the images if and only if it holds for the original vertices. This is the automorphism requirement.",
+      "definitions": "The permutation first applies the bijection to a vertex, then negates its integer label, then returns through the inverse bijection.",
+      "dependencies": "The label equivalence and the negation permutation make the induced map invertible. Only the adjacency condition remains to express a graph automorphism.",
+      "hypotheses": "The label interval is closed under negation. Negation is its own inverse, so the induced vertex map is already an involutory bijection.",
+      "nonvacuity": "The condition applies throughout both layers and checks all adjacency as well as nonadjacency through the equivalence.",
+      "quantifiers": "For the given labeling the automorphism condition is tested on all ordered vertex pairs.",
+      "scope_and_credit": "The paper’s self-reverse definition is the qualifier in Rozman’s open question selected by this registration.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The known smallest example is removed from the domain of this classification. The two signs and all higher admissible sizes are covered.",
+      "clause": "empty-classification",
+      "conclusion": "The forward implication excludes a self-reverse labeling for any candidate and the reverse implication from false completes the empty classification.",
+      "definitions": "The left side is existence of a bijective distance magic labeling whose induced sign reversal is a graph automorphism. The right side is false.",
+      "dependencies": "The fixed Trureturing theorem excludes labels of this type for all positive sizes and both signs. Its restriction provides the classification proof.",
+      "hypotheses": "The sign, congruence and ordered-pair exclusion are precisely the hypotheses delimiting the self-reverse part of the question on printed page sixteen.",
+      "nonvacuity": "The remaining parameter domain contains candidates for either sign, including sizes ten and six respectively. Emptiness is a statement about labelings.",
+      "quantifiers": "The main proposition ranges over every positive natural size with each allowed integer sign. The classification holds pointwise on the remaining candidates.",
+      "scope_and_credit": "Rozman posed the question after Proposition Five point Six. The empty classification credits the later Trureturing proof. The ordinary and vertex-transitive classifications are separate open questions.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "c91f7401f358c226c8fe5f2e3de023ecd13c5d5e1ffc9a241f7d3ff8719aabac",
+  "repository": "lean4human/L4H-20261209-120552-28C9-RozmanRoseWindowFamilyIIISelfReverse",
+  "reviewer_operation": "site-review-EGLJBJke7Yr2jJFkW25JrU_P8_XpO-CmVoW5qQ81bv0",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Rozman’s first arXiv version defines distance magic and self-reversal on printed page three, the graph and its four edge types on printed page eleven, and the third family on printed page twelve. Proposition Five point Six and the paragraph after its proof on printed pages fifteen and sixteen give the necessary residue, the separately excluded smallest graph, and the question of which remaining candidates admit the labeling. The parenthetical self-reverse case is a distinct strengthening of the ordinary condition. The frozen English and Chinese statements request its empty classification, and the Lean target checks the classification at every admissible pair. The later Trureturing theorem supplies the empty answer for that part of the open question.",
+  "source_digest": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6",
+  "target_id": "proposition"
+}

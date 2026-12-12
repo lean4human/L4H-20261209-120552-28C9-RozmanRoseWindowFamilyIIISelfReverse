@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $R_n(a,r)$ be the undirected graph with rim vertices $u_i$ and hub vertices $v_i$, each indexed by $i\\in\\mathbb Z/n\\mathbb Z$. Its edges are $u_i u_{i+1}$, $v_i v_{i+r}$, $u_i v_i$, and $v_i u_{i+a}$ for every $i$.",
+      "id": "rose-window-graph",
+      "lean_fragment": "/-- The rim (`false`) and the hub (`true`) each have cyclic indices modulo `n`. -/\nabbrev rozmanRoseVertex (n : ℕ) := Bool × ZMod n\n\n/-- The two same-layer neighbors and the two spoke neighbors of a vertex. -/\ndef rozmanRosePort {n : ℕ} (a r : ZMod n) (x : rozmanRoseVertex n) :\n    Fin 4 → rozmanRoseVertex n :=\n  ![(x.1, x.2 + (if x.1 then r else 1)),\n    (x.1, x.2 - (if x.1 then r else 1)),\n    (!x.1, x.2),\n    (!x.1, if x.1 then x.2 + a else x.2 - a)]\n\n/-- The four types of undirected edges of the Rose window graph `Rₙ(a,r)`. -/\ndef rozmanRoseWindow {n : ℕ} (a r : ZMod n) : SimpleGraph (rozmanRoseVertex n) where\n  Adj x y := y ≠ x ∧ ∃ i, rozmanRosePort a r x i = y\n  symm := ⟨by\n    rintro ⟨b, x⟩ y ⟨hne, i, rfl⟩\n    refine ⟨Ne.symm hne, ?_⟩\n    fin_cases i\n    · exact ⟨1, by simp [rozmanRosePort]⟩\n    · exact ⟨0, by simp [rozmanRosePort]⟩\n    · exact ⟨2, by simp [rozmanRosePort]⟩\n    · exact ⟨3, by cases b <;> simp [rozmanRosePort]⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the family $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$ from Rozman’s §5.3. Which graphs in this family satisfying the stated parameter conditions admit a self-reverse distance magic labeling? Establish the classification that the set of such graphs is empty.",
+      "id": "family-and-parameter-domain",
+      "lean_fragment": "/-- Rozman's family (iii). Here `n = 12 * m` and the graph has `2 * n` vertices. -/\ndef rozmanFamilyThreeGraph (m : ℕ) (ε : ℤ) : SimpleGraph (rozmanRoseVertex (12 * m)) :=\n  rozmanRoseWindow (3 * (m : ZMod (12 * m)) + 2 * (ε : ZMod (12 * m)))\n    (3 * (m : ZMod (12 * m)) - (ε : ZMod (12 * m)))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters satisfy $m\\ge 1$, $\\varepsilon\\in\\{1,-1\\}$, and $m\\equiv 2\\varepsilon\\pmod 8$. Exclude $(m,\\varepsilon)=(2,1)$, which gives $R_{24}(8,5)$. All vertex indices in $R_n(a,r)$ are taken modulo $n$.",
+      "id": "necessary-congruence",
+      "lean_fragment": "  ∀ (m : ℕ) (ε : ℤ) (hm : 0 < m),\n    (ε = 1 ∨ ε = -1) →\n      (m : ℤ) ≡ 2 * ε [ZMOD 8] →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The parameters satisfy $m\\ge 1$, $\\varepsilon\\in\\{1,-1\\}$, and $m\\equiv 2\\varepsilon\\pmod 8$. Exclude $(m,\\varepsilon)=(2,1)$, which gives $R_{24}(8,5)$. All vertex indices in $R_n(a,r)$ are taken modulo $n$.",
+      "id": "excluded-smallest-case",
+      "lean_fragment": "      (m : ℤ) ≡ 2 * ε [ZMOD 8] →\n      (m ≠ 2 ∨ ε ≠ 1) →\n      (rozmanHasSelfReverseLabeling m ε hm ↔ False)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph in this family, a distance magic labeling is a bijection $\\ell$ from its $24m$ vertices to $\\{1-24m,3-24m,\\ldots,24m-1\\}$ such that $\\sum_{y\\sim x}\\ell(y)=0$ for every vertex $x$. It is self-reverse if the permutation $\\tau(x)=\\ell^{-1}(-\\ell(x))$ is a graph automorphism.",
+      "id": "label-bijection",
+      "lean_fragment": "/-- The paper's label set for a graph on `2 * n` vertices. -/\ndef rozmanRoseLabel (n : ℕ) :=\n  {z : ℤ // Odd z ∧ 1 - 2 * (n : ℤ) ≤ z ∧ z ≤ 2 * (n : ℤ) - 1}\n\n/-- Negating a label permutes the symmetric label set. -/\ndef rozmanRoseLabelNeg (n : ℕ) : Equiv.Perm (rozmanRoseLabel n) where\n  toFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  invFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  left_inv z := Subtype.ext (neg_neg z.val)\n  right_inv z := Subtype.ext (neg_neg z.val)\n\n/-- A labeling is self-reverse if its induced sign reversal preserves adjacency. -/\ndef rozmanHasSelfReverseLabeling (m : ℕ) (ε : ℤ) (hm : 0 < m) : Prop :=\n  letI : NeZero (12 * m) := ⟨by omega⟩\n  ∃ l : rozmanRoseVertex (12 * m) ≃ rozmanRoseLabel (12 * m),\n    (∀ x, ∑ y ∈ (rozmanFamilyThreeGraph m ε).neighborFinset x, (l y).val = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph in this family, a distance magic labeling is a bijection $\\ell$ from its $24m$ vertices to $\\{1-24m,3-24m,\\ldots,24m-1\\}$ such that $\\sum_{y\\sim x}\\ell(y)=0$ for every vertex $x$. It is self-reverse if the permutation $\\tau(x)=\\ell^{-1}(-\\ell(x))$ is a graph automorphism.",
+      "id": "zero-open-neighborhood-sum",
+      "lean_fragment": "/-- A labeling is self-reverse if its induced sign reversal preserves adjacency. -/\ndef rozmanHasSelfReverseLabeling (m : ℕ) (ε : ℤ) (hm : 0 < m) : Prop :=\n  letI : NeZero (12 * m) := ⟨by omega⟩\n  ∃ l : rozmanRoseVertex (12 * m) ≃ rozmanRoseLabel (12 * m),\n    (∀ x, ∑ y ∈ (rozmanFamilyThreeGraph m ε).neighborFinset x, (l y).val = 0) ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a graph in this family, a distance magic labeling is a bijection $\\ell$ from its $24m$ vertices to $\\{1-24m,3-24m,\\ldots,24m-1\\}$ such that $\\sum_{y\\sim x}\\ell(y)=0$ for every vertex $x$. It is self-reverse if the permutation $\\tau(x)=\\ell^{-1}(-\\ell(x))$ is a graph automorphism.",
+      "id": "self-reversal",
+      "lean_fragment": "/-- Negating a label permutes the symmetric label set. -/\ndef rozmanRoseLabelNeg (n : ℕ) : Equiv.Perm (rozmanRoseLabel n) where\n  toFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  invFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  left_inv z := Subtype.ext (neg_neg z.val)\n  right_inv z := Subtype.ext (neg_neg z.val)\n\n/-- A labeling is self-reverse if its induced sign reversal preserves adjacency. -/\ndef rozmanHasSelfReverseLabeling (m : ℕ) (ε : ℤ) (hm : 0 < m) : Prop :=\n  letI : NeZero (12 * m) := ⟨by omega⟩\n  ∃ l : rozmanRoseVertex (12 * m) ≃ rozmanRoseLabel (12 * m),\n    (∀ x, ∑ y ∈ (rozmanFamilyThreeGraph m ε).neighborFinset x, (l y).val = 0) ∧\n    ∀ x y,\n      (rozmanFamilyThreeGraph m ε).Adj\n          (l.symm (rozmanRoseLabelNeg _ (l x))) (l.symm (rozmanRoseLabelNeg _ (l y))) ↔\n        (rozmanFamilyThreeGraph m ε).Adj x y",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Consider the family $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$ from Rozman’s §5.3. Which graphs in this family satisfying the stated parameter conditions admit a self-reverse distance magic labeling? Establish the classification that the set of such graphs is empty.",
+      "id": "empty-classification",
+      "lean_fragment": "/-- Empty classification for Rozman's self-reverse question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (ε : ℤ) (hm : 0 < m),\n    (ε = 1 ∨ ε = -1) →\n      (m : ℤ) ≡ 2 * ε [ZMOD 8] →\n      (m ≠ 2 ∨ ε ≠ 1) →\n      (rozmanHasSelfReverseLabeling m ε hm ↔ False)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-572c6d9d1a2390011ab334adf7b538a5185f97f9",
+  "reading": {
+    "en": {
+      "contribution": "The statement gives the full empty classification for the self-reverse part by excluding such a labeling for each remaining congruence-admissible graph of either sign.",
+      "credit": "Ksenija Rozman posed the question, proved the necessary congruence, and reported the exhaustive search for the smallest admissible graph. Trureturing contributors proved the stronger self-reverse exclusion across the entire third family.",
+      "motivation": "Rozman’s necessary congruence narrows the third family of edge-transitive Rose window graphs. The remaining self-reverse classification asks which admissible graphs have a distance magic labeling whose sign reversal acts by a graph automorphism.",
+      "statement": "Let $R_n(a,r)$ be the undirected graph with rim vertices $u_i$ and hub vertices $v_i$, each indexed by $i\\in\\mathbb Z/n\\mathbb Z$. Its edges are $u_i u_{i+1}$, $v_i v_{i+r}$, $u_i v_i$, and $v_i u_{i+a}$ for every $i$.\n\nConsider the family $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$ from Rozman’s §5.3. Which graphs in this family satisfying the stated parameter conditions admit a self-reverse distance magic labeling? Establish the classification that the set of such graphs is empty.\n\nFor a graph in this family, a distance magic labeling is a bijection $\\ell$ from its $24m$ vertices to $\\{1-24m,3-24m,\\ldots,24m-1\\}$ such that $\\sum_{y\\sim x}\\ell(y)=0$ for every vertex $x$. It is self-reverse if the permutation $\\tau(x)=\\ell^{-1}(-\\ell(x))$ is a graph automorphism.",
+      "title": "Self-reverse distance magic labelings of Rose window graphs in Rozman’s family (iii)"
+    },
+    "zh": {
+      "contribution": "逐一排除两个符号下满足同余条件的所有剩余候选图，确定自反距离魔术标号的分类为空。",
+      "credit": "Ksenija Rozman 提出分类问题，证明必要同余条件，并报告最小候选图的穷举结论。Trureturing 贡献者将自反距离魔术标号的排除推广到整个第三族并给出 Lean 证明。",
+      "motivation": "Rozman 的必要同余条件缩小了第三族边传递玫瑰窗图的候选范围。自反部分询问其余哪些候选图有距离魔术标号，且标号取反可由图自同构实现。",
+      "statement": "令 $R_n(a,r)$ 为无向图，其外圈顶点为 $u_i$，内圈顶点为 $v_i$，两层的下标均取 $i\\in\\mathbb Z/n\\mathbb Z$。每个 $i$ 给出四类边 $u_i u_{i+1}$、$v_i v_{i+r}$、$u_i v_i$ 和 $v_i u_{i+a}$。\n\n考虑 Rozman 第 5.3 节中的图族 $R_{12m}(3m+2\\varepsilon,3m-\\varepsilon)$。在这个图族中，满足以下参数条件的图里，哪些具有自反距离魔术标号？请证明这样的图构成空类。\n\n参数满足 $m\\ge 1$、$\\varepsilon\\in\\{1,-1\\}$ 和 $m\\equiv 2\\varepsilon\\pmod 8$。排除 $(m,\\varepsilon)=(2,1)$，即图 $R_{24}(8,5)$。图 $R_n(a,r)$ 的所有顶点下标均按模 $n$ 计算。\n\n距离魔术标号是从图的 $24m$ 个顶点到 $\\{1-24m,3-24m,\\ldots,24m-1\\}$ 的双射 $\\ell$，使每个顶点 $x$ 都满足 $\\sum_{y\\sim x}\\ell(y)=0$。若置换 $\\tau(x)=\\ell^{-1}(-\\ell(x))$ 是图的自同构，则称此标号为自反标号。",
+      "title": "Rozman 第 (iii) 族玫瑰窗图的自反距离魔术标号"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-120552-28C9-RozmanRoseWindowFamilyIIISelfReverse",
+  "review_scope": {
+    "boundary_cases": "The zero-size case is outside the source family. The smallest congruence-admissible graph was excluded by Rozman’s exhaustive search and is excluded expressly in the quantifier.",
+    "correspondence": {
+      "conclusion": "For every remaining parameter pair, existence of a self-reverse distance magic labeling is equivalent to false, yielding the empty classification.",
+      "correspondence": "The English and Chinese frozen statements express the same graph, label set, local condition, automorphism and parameter domain. The Lean conclusion quantifies over the entire candidate domain.",
+      "definitions": "The graph has two cyclic vertex layers and four unordered edge types. The label bijection has the paper’s symmetric odd range, zero sums over open neighborhoods, and a sign permutation that preserves adjacency in both directions.",
+      "hypotheses": "Use every positive natural size and both integer signs. Impose the congruence modulo eight and exclude the single ordered pair corresponding to the smallest graph already examined in the paper.",
+      "reviewer": "site-review-EGLJBJke7Yr2jJFkW25JrU_P8_XpO-CmVoW5qQ81bv0",
+      "scope": "The registration addresses the self-reverse part of Rozman’s third-family question. Her ordinary-labeling question and the broader vertex-transitive classifications have independent source coordinates.",
+      "source_statement": "Printed page sixteen of Rozman’s first arXiv version asks which other congruence-admissible graphs admit a distance magic labeling, with self-reverse explicitly included as a separate case."
+    },
+    "dependencies": "The target defines the graph and labeling using Mathlib. The proof of the empty classification can cite the fixed Trureturing theorem that excludes self-reverse labelings for all positive sizes and both signs.",
+    "domains": "Vertices are indexed cyclically in two layers and labels are integers. The size is a positive natural number and the family sign is an integer restricted to its two allowed values.",
+    "nonvacuity": "Size ten with the positive sign and size six with the negative sign both satisfy the assumptions. Nonexistence of the specified labeling is a substantive condition on those graphs.",
+    "preparer": "site-publication-572c6d9d1a2390011ab334adf7b538a5185f97f9",
+    "reviewer": "site-review-EGLJBJke7Yr2jJFkW25JrU_P8_XpO-CmVoW5qQ81bv0",
+    "source_sha256": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6",
+    "target_digest": "599d3bb8adc852b14a7619dfcf1555766bff24b91417f77f22769192ceff063b"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Ksenija Rozman"
+    ],
+    "locator": "Subsection Three of Section Five of Rozman’s first arXiv version, printed page sixteen, in the paragraph after the proof of Proposition Five point Six. The question here concerns the self-reverse part of the classification of the remaining candidates.",
+    "path": "README.md",
+    "prior_credit": "Ksenija Rozman posed the classification question, proved the necessary congruence and reported that an exhaustive search ruled out ordinary distance magic labelings for the smallest admissible graph. Trureturing contributors proved in Lean that no graph in the entire third family admits a self-reverse distance magic labeling. Applying that theorem to every remaining candidate gives the empty classification.",
+    "revision": "572c6d9d1a2390011ab334adf7b538a5185f97f9",
+    "sha256": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6"
+  },
+  "source_digest": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6",
+  "sources": {
+    "README.md": {
+      "sha256": "3344f05141006eabf6ea03b6cdb2bb0e0ade7606cc60156e6a5d81d36cd9bdb6"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The rim (`false`) and the hub (`true`) each have cyclic indices modulo `n`. -/\nabbrev rozmanRoseVertex (n : ℕ) := Bool × ZMod n\n\n/-- The two same-layer neighbors and the two spoke neighbors of a vertex. -/\ndef rozmanRosePort {n : ℕ} (a r : ZMod n) (x : rozmanRoseVertex n) :\n    Fin 4 → rozmanRoseVertex n :=\n  ![(x.1, x.2 + (if x.1 then r else 1)),\n    (x.1, x.2 - (if x.1 then r else 1)),\n    (!x.1, x.2),\n    (!x.1, if x.1 then x.2 + a else x.2 - a)]\n\n/-- The four types of undirected edges of the Rose window graph `Rₙ(a,r)`. -/\ndef rozmanRoseWindow {n : ℕ} (a r : ZMod n) : SimpleGraph (rozmanRoseVertex n) where\n  Adj x y := y ≠ x ∧ ∃ i, rozmanRosePort a r x i = y\n  symm := ⟨by\n    rintro ⟨b, x⟩ y ⟨hne, i, rfl⟩\n    refine ⟨Ne.symm hne, ?_⟩\n    fin_cases i\n    · exact ⟨1, by simp [rozmanRosePort]⟩\n    · exact ⟨0, by simp [rozmanRosePort]⟩\n    · exact ⟨2, by simp [rozmanRosePort]⟩\n    · exact ⟨3, by cases b <;> simp [rozmanRosePort]⟩⟩\n  loopless := ⟨fun _ h => h.1 rfl⟩\n\ninstance rozmanRoseWindowDecidableAdj {n : ℕ} (a r : ZMod n) :\n    DecidableRel (rozmanRoseWindow a r).Adj := fun x y =>\n  inferInstanceAs (Decidable (y ≠ x ∧ ∃ i, rozmanRosePort a r x i = y))\n\n/-- Rozman's family (iii). Here `n = 12 * m` and the graph has `2 * n` vertices. -/\ndef rozmanFamilyThreeGraph (m : ℕ) (ε : ℤ) : SimpleGraph (rozmanRoseVertex (12 * m)) :=\n  rozmanRoseWindow (3 * (m : ZMod (12 * m)) + 2 * (ε : ZMod (12 * m)))\n    (3 * (m : ZMod (12 * m)) - (ε : ZMod (12 * m)))\n\ninstance rozmanFamilyThreeDecidableAdj (m : ℕ) (ε : ℤ) :\n    DecidableRel (rozmanFamilyThreeGraph m ε).Adj :=\n  rozmanRoseWindowDecidableAdj _ _\n\n/-- The paper's label set for a graph on `2 * n` vertices. -/\ndef rozmanRoseLabel (n : ℕ) :=\n  {z : ℤ // Odd z ∧ 1 - 2 * (n : ℤ) ≤ z ∧ z ≤ 2 * (n : ℤ) - 1}\n\n/-- Negating a label permutes the symmetric label set. -/\ndef rozmanRoseLabelNeg (n : ℕ) : Equiv.Perm (rozmanRoseLabel n) where\n  toFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  invFun z := ⟨-z.val, by\n    obtain ⟨ho, hlo, hhi⟩ := z.prop\n    exact ⟨ho.neg, by omega, by omega⟩⟩\n  left_inv z := Subtype.ext (neg_neg z.val)\n  right_inv z := Subtype.ext (neg_neg z.val)\n\n/-- A labeling is self-reverse if its induced sign reversal preserves adjacency. -/\ndef rozmanHasSelfReverseLabeling (m : ℕ) (ε : ℤ) (hm : 0 < m) : Prop :=\n  letI : NeZero (12 * m) := ⟨by omega⟩\n  ∃ l : rozmanRoseVertex (12 * m) ≃ rozmanRoseLabel (12 * m),\n    (∀ x, ∑ y ∈ (rozmanFamilyThreeGraph m ε).neighborFinset x, (l y).val = 0) ∧\n    ∀ x y,\n      (rozmanFamilyThreeGraph m ε).Adj\n          (l.symm (rozmanRoseLabelNeg _ (l x))) (l.symm (rozmanRoseLabelNeg _ (l y))) ↔\n        (rozmanFamilyThreeGraph m ε).Adj x y\n\n/-- Empty classification for Rozman's self-reverse question. -/\ndef wishpool_target_prop : Prop :=\n  ∀ (m : ℕ) (ε : ℤ) (hm : 0 < m),\n    (ε = 1 ∨ ε = -1) →\n      (m : ℤ) ≡ 2 * ε [ZMOD 8] →\n      (m ≠ 2 ∨ ε ≠ 1) →\n      (rozmanHasSelfReverseLabeling m ε hm ↔ False)\n",
+    "state": "preparing",
+    "target_digest": "599d3bb8adc852b14a7619dfcf1555766bff24b91417f77f22769192ceff063b"
+  },
+  "target_id": "proposition"
+}
